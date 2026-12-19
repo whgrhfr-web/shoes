@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>shoe lifete | Sneakers & Shoes</title>
+<style>
+:root{--ink:#171717;--muted:#777;--cream:#f6f5f1;--line:#e8e6e0;--lime:#d9f36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topbar{background:#151515;color:#fff;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:1.7px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.7px}.logo span{color:#8aa52b}
+nav{display:flex;gap:30px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.header-actions{display:flex;gap:17px;align-items:center}.icon-btn{border:0;background:none;font-size:19px;padding:6px}.cart-count{background:var(--lime);border-radius:50%;font-size:10px;padding:3px 6px;vertical-align:top;margin-left:-8px}
+.hero{margin:22px auto 0;width:92%;min-height:510px;background:#e9e8e2;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-copy{padding:clamp(35px,7vw,90px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:800;text-transform:uppercase;color:#68752e}
+h1{font-size:clamp(48px,6.5vw,88px);line-height:.91;letter-spacing:-5px;margin:20px 0}
+.hero-copy p{max-width:340px;color:#555;line-height:1.7;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#171717;color:white;border:0;padding:16px 24px;font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;margin-top:20px;transition:.2s}
+.btn:hover{background:#48531c}.hero-art{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 55% 48%,#fff 0,#deded6 48%,#c9c9c1 100%);min-height:400px}
+.hero-art img{width:95%;height:100%;max-height:510px;object-fit:contain;mix-blend-mode:multiply}
+.hero-tag{position:absolute;right:25px;bottom:25px;background:var(--lime);padding:13px 17px;font-size:10px;letter-spacing:1.5px;font-weight:900}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:30px 7%;border-bottom:1px solid var(--line);text-align:center}
+.perks strong{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase}.perks span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.section{padding:75px 7%}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}
+.section-head h2{font-size:35px;letter-spacing:-1.7px;margin:8px 0 0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:#fff;padding:10px 15px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.filter.active{background:#171717;color:white;border-color:#171717}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product-card{min-width:0}.product-image{height:235px;background:#f3f2ee;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.product-card:hover .product-image img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;padding:7px 9px;font-size:9px;letter-spacing:1px;font-weight:800}
+.add{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border:0;border-radius:50%;background:#171717;color:white;font-size:22px}
+.product-info{padding:14px 2px}.product-info h3{font-size:13px;margin:0 0 7px}.product-info p{font-size:11px;color:var(--muted);margin:0 0 9px}.price{font-size:13px;font-weight:800}
+.story{background:#171717;color:#fff;padding:65px 8%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.story h2{font-size:clamp(35px,5vw,58px);line-height:.98;letter-spacing:-2px;margin:12px 0}.story p{color:#bbb;font-size:13px;line-height:1.8;max-width:420px}.story .btn{background:var(--lime);color:#171717}
+.newsletter{text-align:center;background:var(--cream);padding:65px 20px}.newsletter h2{font-size:32px;letter-spacing:-1px;margin:10px}.newsletter p{color:var(--muted);font-size:13px}.signup{display:flex;max-width:440px;margin:22px auto 0}.signup input{min-width:0;flex:1;padding:15px;border:1px solid #ddd;background:white}.signup button{margin:0}
+footer{background:#111;color:#fff;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:#aaa}footer .logo{color:#fff}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20}.overlay.show{display:block}.cart{position:fixed;right:0;top:0;height:100%;width:min(410px,100%);background:white;z-index:21;padding:25px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}.cart.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.cart-head h2{margin:0}.close{border:0;background:none;font-size:25px}.cart-items{flex:1;overflow:auto;padding:15px 0}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.cart-row small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:white;width:25px;height:25px}.cart-total{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;font-weight:800}.checkout{width:100%}.empty{color:var(--muted);font-size:13px;text-align:center;padding:35px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#171717;color:#fff;padding:12px 18px;font-size:12px;opacity:0;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:48px 30px 25px}.hero-art{min-height:300px}.hero-art img{max-height:340px}.products{grid-template-columns:repeat(2,1fr)}.product-image{height:clamp(150px,42vw,235px)}.section{padding:55px 5%}.story{grid-template-columns:1fr;padding:50px 7%}}
+@media(max-width:430px){header{padding:0 5%;height:65px}.logo{font-size:22px}.header-actions{gap:8px}.perks{padding:22px 4%;gap:8px}.perks strong{font-size:9px}.perks span{font-size:9px}.section-head h2{font-size:29px}.section-head p{display:none}.product-info h3{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="topbar">FRESH KICKS. EVERYDAY ENERGY. &nbsp; | &nbsp; FREE SHIPPING ON ORDERS OVER ₹2,999</div>
+<header>
+  <a class="logo" href="#">shoe <span>lifete.</span></a>
+  <nav><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#newsletter">Updates</a></nav>
+  <div class="header-actions"><button class="icon-btn" aria-label="Search" onclick="document.getElementById('shop').scrollIntoView()">⌕</button><button class="icon-btn" aria-label="Open cart" onclick="openCart()">Bag <span class="cart-count" id="count">0</span></button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">Step into your style</div><h1>MAKE<br>YOUR<br>MOVE.</h1><p>Everyday comfort. Standout style. Find the pair that moves with you, wherever the day takes you.</p><a class="btn" href="#shop">Shop the collection&nbsp; ↗</a></div>
+  <div class="hero-art"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" alt="Bold red sneaker"><div class="hero-tag">THE NEW DROP — 2026</div></div>
+</section>
+<div class="perks"><div><strong>↗ Easy everyday style</strong><span>Pairs for every plan</span></div><div><strong>◇ Comfort comes first</strong><span>Made for your daily moves</span></div><div><strong>＋ Easy support</strong><span>We're here to help</span></div></div>
+<section class="section" id="shop">
+ <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Find your next pair.</h2></div><p>Fresh looks. All-day comfort.</p></div>
+ <div class="filters"><button class="filter active" data-filter="All">All shoes</button><button class="filter" data-filter="Sneakers">Sneakers</button><button class="filter" data-filter="Running">Running</button><button class="filter" data-filter="Casual">Casual</button></div>
+ <div class="products" id="products"></div>
+</section>
+<section class="story" id="story"><div><div class="eyebrow" style="color:#d9f36a">More than a shoe</div><h2>YOUR DAY.<br>YOUR PACE.</h2></div><div><p>At shoe lifete, we believe the right pair can change the way you move through your day. Discover versatile styles made to keep up with your plans — from slow mornings to busy evenings.</p><a class="btn" href="#shop">Explore the collection&nbsp; ↗</a></div></section>
+<section class="newsletter" id="newsletter"><div class="eyebrow">Stay in the loop</div><h2>Good things are coming.</h2><p>Get updates on new drops, fresh styles and store news.</p><form class="signup" id="signup"><input type="email" placeholder="Your email address" required aria-label="Email address"><button class="btn" type="submit">Sign me up</button></form></section>
+</main>
+<footer><a class="logo" href="#">shoe <span>lifete.</span></a><span>© 2026 shoe lifete. All rights reserved.</span><span>Made for every move.</span></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart" id="cart" aria-label="Shopping cart"><div class="cart-head"><h2>Your bag</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>Total</span><span id="total">₹0</span></div><button class="btn checkout" onclick="checkout()">Continue to checkout</button></aside>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:"Air Motion Red",category:"Sneakers",desc:"Bold everyday sneaker",price:2499,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",tag:"BESTSELLER"},
+{id:2,name:"Cloud Runner",category:"Running",desc:"Light feel, big energy",price:3299,img:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80",tag:"NEW"},
+{id:3,name:"Street Classic",category:"Casual",desc:"A clean everyday look",price:2199,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80",tag:"POPULAR"},
+{id:4,name:"Court Low White",category:"Sneakers",desc:"Minimal style, maximum wear",price:2799,img:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=80",tag:"JUST IN"},
+{id:5,name:"Urban Flex",category:"Casual",desc:"Easy comfort, easy style",price:1899,img:"https://images.unsplash.com/photo-1460353581641-37b?auto=format&fit=crop&w=700&q=80",tag:"EVERYDAY"},
+{id:6,name:"Pace Pro",category:"Running",desc:"Made for your daily miles",price:3599,img:"https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=700&q=80",tag:"PERFORMANCE"},
+{id:7,name:"Retro Wave",category:"Sneakers",desc:"Old-school, new energy",price:2999,img:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80",tag:"TRENDING"},
+{id:8,name:"Daily Ease",category:"Casual",desc:"Your new go-to pair",price:1999,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80",tag:"COMFORT"}
+];
+// Replace any unavailable demo image URL with a reliable product image.
+products[1].img="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80";
+products[3].img="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=80";
+products[4].img="https://images.unsplash.com/photo-1460353581641-37b?auto=format&fit=crop&w=700&q=80".replace(" ","");
+let cart={};
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(filter="All"){document.getElementById("products").innerHTML=products.filter(p=>filter==="All"||p.category===filter).map(p=>`<article class="product-card"><div class="product-image"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80'"><span class="tag">${p.tag}</span><button class="add" aria-label="Add ${p.name} to bag" onclick="add(${p.id})">+</button></div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><span class="price">${money(p.price)}</span></div></article>`).join("")}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.filter)}));
+function add(id){cart[id]=(cart[id]||0)+1;updateCart();toast("Added to your bag")}
+function updateCart(){let entries=Object.entries(cart);document.getElementById("count").textContent=entries.reduce((s,[,q])=>s+q,0);document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div><strong>${p.name}</strong><small>${money(p.price)} each</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Your bag is waiting for its first pair.</div>';let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);document.getElementById("total").textContent=money(total)}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("cart").classList.add("open");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("cart").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+function checkout(){if(!Object.keys(cart).length){toast("Your bag is empty");return}toast("Demo store: connect a payment and order service to accept orders.");}
+document.getElementById("signup").addEventListener("submit",e=>{e.preventDefault();toast("Thanks for signing up!");e.target.reset()});
+renderProducts();updateCart();
+</script>
+</body></html>
